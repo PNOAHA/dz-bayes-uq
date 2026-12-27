@@ -1,0 +1,4 @@
+metric,sample,em_sd,source,old_sd,old,new_sd,new,unresolved_central,printed,new_minus_old
+central_Bayes_over_EM,05FW007,0.09716238956894974,table1_script_output/inflation.csv + m3_nscaling_results.csv,0.12271503927251455,1.262989103262346,0.17377949173703247,1.7885469110834562,0.0,,0.5255578078211103
+central_Bayes_over_EM,R31370-S12652,0.029840528016748753,table1_script_output/inflation.csv + m3_nscaling_results.csv,0.2624878471865416,8.796353973334977,0.21824690686158857,7.313774968696665,0.0,,-1.4825790046383123
+S3_hard_of_15,ALL,,table1_reproduction_45.csv,,6.0,,6.0,,,0.0

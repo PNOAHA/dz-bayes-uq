@@ -1,0 +1,3 @@
+# Computational change before the formal simulation
+
+The original and accelerated versions use the same estimands, random streams and diagnostic rules. The accelerated kernels reduce array copies and memory traffic. The two production fingerprints therefore differ. In the engineering comparison on 25 December 2026, the eight smoke blocks included both grids, the largest grain count and refitted cells. Their numerical outputs matched bit for bit. The pilot used separate workspaces. See the [pilot comparison](DEVIATION_20261226_bridge_gate.md) for the subsequent statistical decision and the original fingerprints.

@@ -1,0 +1,43 @@
+{
+  "moments": [
+    [
+      1.0,
+      1.0
+    ],
+    [
+      2.0185873175002847e-17,
+      0.0
+    ],
+    [
+      0.4,
+      0.4
+    ],
+    [
+      1.0092936587501423e-17,
+      0.0
+    ],
+    [
+      0.2848,
+      0.2848
+    ]
+  ],
+  "new": {
+    "sha256": "e04e7d016fc032de38b5df7f0a8d3925e76be3690548dfca5f0f37fe80668457",
+    "rows": 181500,
+    "samples": 15,
+    "max_closure": 2.220446049250313e-16,
+    "crosscheck_max": 1.1102230246251565e-16,
+    "redo": 2603,
+    "unmet": 142
+  },
+  "old": {
+    "sha256": "70ea7506f87d3dd27cd8e3192ade1f29e79bbe533c6463c22516a51d19c9ef6e",
+    "rows": 181500,
+    "samples": 15,
+    "max_closure": 6.363385374186237e-10,
+    "crosscheck_max": 1.1102230246251565e-16
+  },
+  "pass_real": true,
+  "protocol_sha256": "f27bdccf58591633a6c25f5b3cc1a274711d990a82bf75e14988998974d42a8c",
+  "grid45_sha256": "50b23a724177594ce6e953dfeb474fbe710f7081f54ace9f7ba49dfb2b334e48"
+}

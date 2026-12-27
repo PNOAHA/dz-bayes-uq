@@ -1,0 +1,60 @@
+{
+  "ETOPO_2022_v1_15s_N45E105_surface.tif": {
+    "sha256": "0054f4d258a9678ba55988b408a936d05de95e6e6d430c2a7ea123efc2cec7e0",
+    "bytes": 35044259,
+    "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N45E105_surface.tif",
+    "version": "2022 v1",
+    "license": "CC0-1.0",
+    "terms": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.dem%3Aetopo_2022"
+  },
+  "ETOPO_2022_v1_15s_N45E120_surface.tif": {
+    "sha256": "6468864758e6eab87a6d5349280d5eab1764a1e239d8e944159b6eeb2396bf9a",
+    "bytes": 20965352,
+    "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N45E120_surface.tif",
+    "version": "2022 v1",
+    "license": "CC0-1.0",
+    "terms": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.dem%3Aetopo_2022"
+  },
+  "ETOPO_2022_v1_15s_N60E105_surface.tif": {
+    "sha256": "fb76fee09f9b921c1423eb7f74a50824890fd09ed923f35c9b2938bb2fc6a87f",
+    "bytes": 34700391,
+    "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N60E105_surface.tif",
+    "version": "2022 v1",
+    "license": "CC0-1.0",
+    "terms": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.dem%3Aetopo_2022"
+  },
+  "ETOPO_2022_v1_15s_N60E120_surface.tif": {
+    "sha256": "065ee90ba10d2f1809e7f3de65acea561ba826c9dff06e7976d81aa5e776aea2",
+    "bytes": 36521910,
+    "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N60E120_surface.tif",
+    "version": "2022 v1",
+    "license": "CC0-1.0",
+    "terms": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.dem%3Aetopo_2022"
+  },
+  "Fig1_study_area_samples.csv": {
+    "sha256": "9042b3f27e50eb46886bc2faac1d7d2278f08fcc8915feff23d9b6b52551f117",
+    "bytes": 694,
+    "source": "Sample coordinates and counts from the numerical ledger"
+  },
+  "frozen_geometry.json": {
+    "sha256": "c4e3ea358d05a706709fe75d5a39197fd87e4d55cb9bbba53123b4db25b171bf",
+    "bytes": 73054,
+    "source": "Tectonic control points, smoothed traces and marker groups from the original regional map"
+  },
+  "ne_10m_coastline.zip": {
+    "sha256": "bfa04cdbcbef07ef90dfca1dabb48062eca29900a113df0f389303e255484017",
+    "bytes": 3069451,
+    "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_coastline.zip",
+    "version": "5.0.0-pre9",
+    "license": "Public domain",
+    "terms": "https://www.naturalearthdata.com/about/terms-of-use/"
+  },
+  "ne_10m_lakes.zip": {
+    "sha256": "0803a06f9c3cb4671d89b68c48b142aad9366ba40f665245e12a913fbc61722a",
+    "bytes": 2349685,
+    "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_lakes.zip",
+    "version": "5.0.0",
+    "license": "Public domain",
+    "terms": "https://www.naturalearthdata.com/about/terms-of-use/"
+  }
+}

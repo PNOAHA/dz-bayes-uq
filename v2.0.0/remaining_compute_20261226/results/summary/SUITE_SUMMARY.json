@@ -1,0 +1,264 @@
+{
+  "completed_utc": "2026-12-26T11:45:59+0800",
+  "smoke": false,
+  "payload_sha256": "6c4d2f34037f461db492647b65f05737b25aff969cf75ecfb3f7fd1368f97fa0",
+  "code_sha256": "1a15fbe70e28db0939b429ea611cac651c19ec819a15e41cf1d6eb7c4346c113",
+  "data_sha256": "93d206b5be4cbc0147f7c76687cf51877716eba34a4555003d7da3e8ba4ffc5d",
+  "missing_tasks": 0,
+  "corrupt_or_nan_fits": 0,
+  "compute_verification": {
+    "status": "PASS",
+    "verified_total_rows": 50676,
+    "verified_mr11_traces": 45,
+    "verified_mr21_ppc_curves": 60
+  },
+  "scientific_gate_summary": {
+    "note": "All unmet fits are retained in full for audit; R23 short-rung unmet runs are expected diagnostic controls.",
+    "isir_fits_total": 50436,
+    "isir_gate_passed": 49978,
+    "isir_gate_unmet": 458,
+    "isir_gate_pass_rate": 0.990919
+  },
+  "modules": {
+    "mr11": {
+      "total_fits": 3045,
+      "gate_passed": 3034,
+      "gate_unmet": 11,
+      "gate_pass_rate": 0.996388,
+      "unmet_reason_counts": {
+        "chainess": 2,
+        "chainshare": 11,
+        "ess": 1,
+        "share": 1
+      },
+      "verified_traces": 45
+    },
+    "mr12_15": {
+      "total_fits": 6120,
+      "gate_passed": 6103,
+      "gate_unmet": 17,
+      "gate_pass_rate": 0.997222,
+      "unmet_reason_counts": {
+        "bulk": 8,
+        "chainess": 11,
+        "chainshare": 15,
+        "ess": 9,
+        "range": 11,
+        "rhat": 10,
+        "sd": 8,
+        "share": 9,
+        "start": 7,
+        "tail": 11,
+        "weights": 9
+      },
+      "max_fixed2d_isir_vs_quad64_w_diff": 0.002152
+    },
+    "mr13": {
+      "total_sampler_runs": 360,
+      "conditions_summarized": 30,
+      "isir_runs_total": 120,
+      "isir_gate_passed": 120,
+      "isir_gate_unmet": 0,
+      "isir_gate_pass_rate": 1.0,
+      "isir_unmet_reason_counts": {},
+      "max_pairwise_wasserstein1_d": {
+        "isir_vs_emcee": 0.872964,
+        "isir_vs_pt": 0.864193,
+        "pt_vs_emcee": 0.538142
+      }
+    },
+    "mr21": {
+      "total_fits": 4560,
+      "gate_passed": 4203,
+      "gate_unmet": 357,
+      "gate_pass_rate": 0.921711,
+      "unmet_reason_counts": {
+        "bulk": 93,
+        "chainess": 182,
+        "chainshare": 295,
+        "conditional": 82,
+        "ess": 110,
+        "mass": 24,
+        "range": 126,
+        "rhat": 132,
+        "sd": 104,
+        "share": 137,
+        "start": 77,
+        "tail": 136,
+        "weights": 85
+      },
+      "verified_ppc_curves": 60,
+      "by_model_gate": {
+        "M0": {
+          "total_fits": 15,
+          "gate_passed": 15,
+          "gate_unmet": 0,
+          "gate_pass_rate": 1.0,
+          "unmet_reason_counts": {}
+        },
+        "M1": {
+          "total_fits": 1515,
+          "gate_passed": 1497,
+          "gate_unmet": 18,
+          "gate_pass_rate": 0.988119,
+          "unmet_reason_counts": {
+            "bulk": 1,
+            "chainess": 13,
+            "chainshare": 18,
+            "conditional": 3,
+            "ess": 9,
+            "mass": 1,
+            "range": 2,
+            "rhat": 3,
+            "share": 10,
+            "tail": 2,
+            "weights": 3
+          }
+        },
+        "M2": {
+          "total_fits": 1515,
+          "gate_passed": 1513,
+          "gate_unmet": 2,
+          "gate_pass_rate": 0.99868,
+          "unmet_reason_counts": {
+            "chainess": 1,
+            "chainshare": 2,
+            "ess": 1,
+            "share": 1
+          }
+        },
+        "M3": {
+          "total_fits": 1515,
+          "gate_passed": 1178,
+          "gate_unmet": 337,
+          "gate_pass_rate": 0.777558,
+          "unmet_reason_counts": {
+            "bulk": 92,
+            "chainess": 168,
+            "chainshare": 275,
+            "conditional": 79,
+            "ess": 100,
+            "mass": 23,
+            "range": 124,
+            "rhat": 129,
+            "sd": 104,
+            "share": 126,
+            "start": 77,
+            "tail": 134,
+            "weights": 82
+          }
+        }
+      }
+    },
+    "mr22": {
+      "total_fits": 36375,
+      "gate_passed": 36337,
+      "gate_unmet": 38,
+      "gate_pass_rate": 0.998955,
+      "unmet_reason_counts": {
+        "chainess": 10,
+        "chainshare": 31,
+        "conditional": 7,
+        "ess": 3,
+        "range": 1,
+        "rhat": 1,
+        "sd": 1,
+        "share": 4,
+        "tail": 1
+      },
+      "median_indep_5x5_prior_share_pct": 0.5912
+    },
+    "mr23": {
+      "total_fits": 216,
+      "gate_passed": 181,
+      "gate_unmet": 35,
+      "gate_pass_rate": 0.837963,
+      "unmet_reason_counts": {
+        "bulk": 4,
+        "chainess": 13,
+        "chainshare": 26,
+        "conditional": 1,
+        "ess": 5,
+        "mass": 2,
+        "range": 24,
+        "rhat": 8,
+        "sd": 11,
+        "share": 8,
+        "start": 9,
+        "tail": 10,
+        "weights": 3
+      },
+      "by_step_rung": {
+        "4352": {
+          "total_fits": 72,
+          "gate_passed": 48,
+          "gate_unmet": 24,
+          "gate_pass_rate": 0.666667,
+          "unmet_reason_counts": {
+            "bulk": 2,
+            "chainess": 8,
+            "chainshare": 15,
+            "conditional": 1,
+            "ess": 3,
+            "mass": 1,
+            "range": 18,
+            "rhat": 5,
+            "sd": 5,
+            "share": 5,
+            "start": 5,
+            "tail": 7,
+            "weights": 1
+          }
+        },
+        "33024": {
+          "total_fits": 72,
+          "gate_passed": 65,
+          "gate_unmet": 7,
+          "gate_pass_rate": 0.902778,
+          "unmet_reason_counts": {
+            "bulk": 1,
+            "chainess": 2,
+            "chainshare": 7,
+            "ess": 1,
+            "mass": 1,
+            "range": 3,
+            "rhat": 1,
+            "sd": 3,
+            "share": 1,
+            "start": 2,
+            "tail": 1,
+            "weights": 1
+          }
+        },
+        "131072": {
+          "total_fits": 72,
+          "gate_passed": 68,
+          "gate_unmet": 4,
+          "gate_pass_rate": 0.944444,
+          "unmet_reason_counts": {
+            "bulk": 1,
+            "chainess": 3,
+            "chainshare": 4,
+            "ess": 1,
+            "range": 3,
+            "rhat": 2,
+            "sd": 3,
+            "share": 2,
+            "start": 2,
+            "tail": 2,
+            "weights": 1
+          }
+        }
+      },
+      "top_step_budget": 131072,
+      "top_rung_cells": 18,
+      "top_rung_max_4run_w_range": 0.005806,
+      "top_rung_cells_range_le_0p005": 17,
+      "top_rung_max_rhat": 1.022396,
+      "top_rung_cells_rhat_lt_1p002": 17,
+      "top_rung_psq_pass": 2,
+      "top_rung_psq_fail": 1,
+      "top_rung_psq_unchecked": 15
+    }
+  }
+}

@@ -1,0 +1,12 @@
+306ab578af39ebb8210de11e4402fe4c98c21b84a872bb5762d80bed35fd6e7b  ../prod_sampler/code/env.py
+3b8819510a0a04b0e07d6b7a018ae915d5a260ae4984c0d10487cf4ff133fae2  ../prod_sampler/code/model.py
+e89b083d23c235c632f5043fbdf163f6f07021137c11eee8cafd9a760c9c955f  ../prod_sampler/code/diagnostics.py
+851257c1357613b970aa769ebf1e9a3ed3daa31e1ba167d2405978b3da394452  ../prod_sampler/code/kernel.py
+11504bbfa56d3bbc9e6014a8f67ce9279eff020dc4d0667fd203d784b700ef91  ../prod_sampler/code/kernel_v2.py
+2c8ffb5872c0de881c3170ee5685571e195ebe870fc071cb1a080b7ac6481191  ../prod_sampler/code/faces.py
+98e088037a0ff25febca5db5b65cf8bb75b5929953aad35ab218923d2d5446d6  ../prod_sampler/code/plan.py
+6c708c83fdd5ecaa142f92ad84623e6e335bb8c4c5feca4656a3cc6661014d24  ../code/bayes_gpu_lognormal.py
+e04e7d016fc032de38b5df7f0a8d3925e76be3690548dfca5f0f37fe80668457  ../prod_sampler/results/full_paperE1/merged.parquet
+409484988bd5ecd27bcbbb07010fef42995a63abf6ccfeebfcbc5a9332430cc5  ../table1_compare_20261225/table1_comparison_15.csv
+b38944cb86d6aa4dfd2cca1fd6448071242c5f6bce1e4aa7b8e8119c59db40ca  ../table1_compare_20261225/table1_reproduction_45.csv
+66d252e5016454ad7642f31c8912e6ae126ea934b57f34a179dccfdccba997b1  ../table1_compare_20261225/review_metrics.csv

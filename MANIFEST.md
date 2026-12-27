@@ -1,75 +1,381 @@
-# MANIFEST — files in this deposit
+# File inventory · v2.0.0
 
-Curated 2026-07-04. Source directory:
-`Projects/dz-unmix-bounds/d107_paper2_addon/` (+ input CSVs from
-`Projects/dz-global-db/data/realdata_k1_samples/`).
+Grading the stability of detrital-zircon mixing weights in Bayesian provenance analysis: Jurassic–Cretaceous samples from Northeast Asia
 
-⚠ The source directory is **shared** with a separate methods paper
-(dz-unmix-bounds, identifiability bounds). The `probe_*`, `probe2_*`,
-`probe3_*`, `applicability_*`, `sigma_err_*`, `interaction_*`, `bigjob_*`,
-`phase3d_*`, `diag_*`, `conv_probe*`, `compute_*`, `merge_*`, `*.slurm`, and
-`realdata.*` files belong to **that** paper and are **excluded** here.
-`assemble.ps1` copies only the files below.
+This distribution contains **281 files**, including hidden metadata and the checksum list. The list [SHA256SUMS_zenodo_v6.txt](SHA256SUMS_zenodo_v6.txt) covers 280 files, including this manifest. Only the checksum list itself is excluded from hashing. Paths below are relative to the repository root.
 
----
+## Repository layout
 
-## INCLUDE
+- Replace `README.md`, `CITATION.cff`, `LICENSE_DATA.md` and `MANIFEST.md`.
+- Retain `LICENSE` byte for byte. The matching file also accompanies the compact distribution.
+- Add `.zenodo.json`, `SHA256SUMS_zenodo_v6.txt` and the contents of `v2.0.0/`. No original analysis script, dataset, figure or dependency changes location.
 
-### `code/` — GPU Bayesian sampler + reference + validation
-| file | description |
-|---|---|
-| `bayes_gpu.py` | GPU-batched Goodman–Weare ensemble sampler (core method); mirrors first-paper end-members read-only |
-| `run_scan_gpu.py` | driver for the 15 × 121 × 100 = 181,500-fit prior×bootstrap scan |
-| `validate_gpu.py` | fit-by-fit GPU-vs-emcee equivalence check (run first; PASS) |
-| `bayesian_realdata.py` | CPU emcee reference implementation |
-| `geo_primitives.py` | map primitives bundled for Fig 1 (copied from the geo-figures toolkit) |
+The original files listed at the end remain in the full v1.0.2 repository tree. The v2 checksum list does not require those earlier files except the common MIT licence.
 
-### `analysis/` — posterior-uncertainty decomposition
-| file | description |
-|---|---|
-| `m3_eigen_probe.py` | per-sample posterior covariance eigenstructure (soft-direction diagnosis) |
-| `m3_nscaling_probe.py` | within-sample grain-subsampling test of the n^(−1/2) counting-noise law |
-| `m3_within_vs_between.py` | law-of-total-variance split (within-fit credible vs between-fit scatter; prior vs bootstrap) |
+## Guide to the analysis
 
-### `figures/` — one script per manuscript figure
-| file | figure | notes |
-|---|---|---|
-| `Fig1_sample_locations_v1.py` | Fig 1 | sample location map; needs `geo_primitives.py` (bundled in `code/`) |
-| `fig_bayes_uncertainty.py` | Fig 3 | ternary + dot-whisker |
-| `m3_variance_sources_figure.py` | Fig 4 | variance-source stacked bars |
-| `FigY_nmf_comparison.py` | Fig 6 | supervised-NMF vs Bayesian; needs first-paper `dz_unmixing_experiment.py` (concept DOI 10.5281/zenodo.20371891) |
-| `m3_mu_sigma_posterior_figure.py` | Fig 5 | end-member shape prior-vs-posterior |
-| `m3_acceptance_diagnostics_figure.py` | Fig 2 | MCMC acceptance diagnostics |
+| Within `v2.0.0/` | Contents |
+| --- | --- |
+| `reproduce.py` and `requirements.txt` | Entry point and tested Python dependencies |
+| `COMPUTATION.md` and `COPY_SOURCES.tsv` | Sampling instructions and source-to-release digest mapping |
+| `code/` and `prod_sampler/` | Prior definitions, CPU kernels, driver and preregistration |
+| `remaining_compute_20261226/` | Input spectra, diagnostic studies, alternative models and summaries |
+| `table1_compare_20261225/` | Weight estimates and sensitivity to fit selection |
+| `sim_validation/` | Simulation code, protocol, pilot evidence, replicate intervals and aggregate reconstruction |
+| `stage1_freeze_20261226/` | Numerical ledger, validation inputs and preparation code |
+| `stage2_figures_tables_20261226/` | Table sources, reference CSVs, two-dimensional plots and data exports |
+| `fig1/` and `figures_3d/` | Relief map and three-dimensional plots |
+| `figures_rendered/` and `figures_supp/` | Reference PNG and PDF pairs for eight main and five supplementary figures |
 
-### `data/`
-| path | description |
-|---|---|
-| `grains_bayes_gpu.parquet` | **full 181,500-fit scan** (posterior weight/mu/sigma means+stds+quantiles, acceptance, per fit) — the reviewer truth source (~40 MB) |
-| `realdata_k1_samples/*.csv` | 15 input grain-age spectra (age_Ma column; `source_doi` in `#` headers); from dz-global-db |
-| `results/m3_eigen_results.csv` | eigenstructure per sample |
-| `results/m3_nscaling_results.csv`, `results/m3_nscaling_curves.csv` | n-scaling fit + per-m curves |
-| `results/m3_within_vs_between_results.csv`, `results/m3_within_vs_between_soft.csv` | variance decomposition (per weight; soft axis) |
-| `results/m3_bootstrap_convergence_table.csv` | Table 2 source (σ_b/σ_100 per sample×weight×b) |
-| `results/FigY_nmf_comparison_data.csv` | Fig 6 source (NMF vs Bayesian, 4 NCC samples) |
+## Files in this distribution
 
-### `figures_rendered/`
-Published PNG + PDF (300 dpi) for all six figures; `Fig1_sample_locations` also as SVG.
+```text
+.zenodo.json
+CITATION.cff
+LICENSE
+LICENSE_DATA.md
+MANIFEST.md
+README.md
+SHA256SUMS_zenodo_v6.txt
+v2.0.0/COMPUTATION.md
+v2.0.0/COPY_SOURCES.tsv
+v2.0.0/code/bayes_gpu_lognormal.py
+v2.0.0/fig1/README.md
+v2.0.0/fig1/data/Fig1_study_area_samples.csv
+v2.0.0/fig1/data/frozen_geometry.json
+v2.0.0/fig1/data/sources.json
+v2.0.0/fig1/describe_inputs.py
+v2.0.0/fig1/local_cache.py
+v2.0.0/fig1/prepare.py
+v2.0.0/fig1/render_fig1.py
+v2.0.0/fig1/terrain.py
+v2.0.0/figures_3d/README.md
+v2.0.0/figures_3d/coverage_plot.py
+v2.0.0/figures_3d/frozen.py
+v2.0.0/figures_3d/inputs/Fig2_ternary.csv
+v2.0.0/figures_3d/inputs/Fig2_weights_uncertainty.csv
+v2.0.0/figures_3d/inputs/Fig3_variance_decomposition.csv
+v2.0.0/figures_3d/inputs/Fig3_width_scan.csv
+v2.0.0/figures_3d/inputs/Fig6_conditional.csv
+v2.0.0/figures_3d/inputs/Fig6_coverage_width.csv
+v2.0.0/figures_3d/inputs/Fig6_sim_coverage_false_hard.csv
+v2.0.0/figures_3d/inputs/FigS3_independent_shift_response_surface.csv
+v2.0.0/figures_3d/inputs/Graphical_Abstract.csv
+v2.0.0/figures_3d/inputs/Graphical_Abstract_risk.csv
+v2.0.0/figures_3d/inputs/Graphical_Abstract_ternary.csv
+v2.0.0/figures_3d/plate.py
+v2.0.0/figures_3d/render.py
+v2.0.0/figures_3d/variance.py
+v2.0.0/figures_3d/weights.py
+v2.0.0/figures_rendered/Fig1_study_area_samples.pdf
+v2.0.0/figures_rendered/Fig1_study_area_samples.png
+v2.0.0/figures_rendered/Fig2_weights_uncertainty_3d.pdf
+v2.0.0/figures_rendered/Fig2_weights_uncertainty_3d.png
+v2.0.0/figures_rendered/Fig3_variance_sensitivity_3d.pdf
+v2.0.0/figures_rendered/Fig3_variance_sensitivity_3d.png
+v2.0.0/figures_rendered/Fig4_shape_scaling_ablation.pdf
+v2.0.0/figures_rendered/Fig4_shape_scaling_ablation.png
+v2.0.0/figures_rendered/Fig5_ppc_alt_sources.pdf
+v2.0.0/figures_rendered/Fig5_ppc_alt_sources.png
+v2.0.0/figures_rendered/Fig6_coverage_false_hard_3d.pdf
+v2.0.0/figures_rendered/Fig6_coverage_false_hard_3d.png
+v2.0.0/figures_rendered/Fig7_nmf_vs_bayes_unified.pdf
+v2.0.0/figures_rendered/Fig7_nmf_vs_bayes_unified.png
+v2.0.0/figures_rendered/Graphical_Abstract_3d.pdf
+v2.0.0/figures_rendered/Graphical_Abstract_3d.png
+v2.0.0/figures_supp/FigS1_sampler_comparison_soft_axis.pdf
+v2.0.0/figures_supp/FigS1_sampler_comparison_soft_axis.png
+v2.0.0/figures_supp/FigS2_all_samples_ppc_ecdf.pdf
+v2.0.0/figures_supp/FigS2_all_samples_ppc_ecdf.png
+v2.0.0/figures_supp/FigS3_independent_shift_response_surface.pdf
+v2.0.0/figures_supp/FigS3_independent_shift_response_surface.png
+v2.0.0/figures_supp/FigS4_long_chain_convergence_ladder.pdf
+v2.0.0/figures_supp/FigS4_long_chain_convergence_ladder.png
+v2.0.0/figures_supp/FigS5_full_vs_passing_sim_coverage_risk.pdf
+v2.0.0/figures_supp/FigS5_full_vs_passing_sim_coverage_risk.png
+v2.0.0/prod_sampler/cells.csv
+v2.0.0/prod_sampler/cells_v2.csv
+v2.0.0/prod_sampler/code/appendix.py
+v2.0.0/prod_sampler/code/appendix_delivery.py
+v2.0.0/prod_sampler/code/assemble.py
+v2.0.0/prod_sampler/code/assemble_final.py
+v2.0.0/prod_sampler/code/diagnostics.py
+v2.0.0/prod_sampler/code/driver.py
+v2.0.0/prod_sampler/code/env.py
+v2.0.0/prod_sampler/code/evaluate.py
+v2.0.0/prod_sampler/code/explore.py
+v2.0.0/prod_sampler/code/extra_summary.py
+v2.0.0/prod_sampler/code/faces.py
+v2.0.0/prod_sampler/code/independent_model.py
+v2.0.0/prod_sampler/code/integrity.py
+v2.0.0/prod_sampler/code/kernel.py
+v2.0.0/prod_sampler/code/kernel_v2.py
+v2.0.0/prod_sampler/code/launch.py
+v2.0.0/prod_sampler/code/manifest.py
+v2.0.0/prod_sampler/code/model.py
+v2.0.0/prod_sampler/code/oracle.py
+v2.0.0/prod_sampler/code/order_test.py
+v2.0.0/prod_sampler/code/plan.py
+v2.0.0/prod_sampler/code/postcheck.py
+v2.0.0/prod_sampler/code/production.py
+v2.0.0/prod_sampler/code/rate.py
+v2.0.0/prod_sampler/code/ref.py
+v2.0.0/prod_sampler/code/reference_model.py
+v2.0.0/prod_sampler/code/sbdis.py
+v2.0.0/prod_sampler/code/sbdis_v2.py
+v2.0.0/prod_sampler/code/scan.py
+v2.0.0/prod_sampler/code/sensitivity.py
+v2.0.0/prod_sampler/code/statistics_report.py
+v2.0.0/prod_sampler/code/table1.py
+v2.0.0/prod_sampler/code/tabtest.py
+v2.0.0/prod_sampler/code/tests.py
+v2.0.0/prod_sampler/preregistration.md
+v2.0.0/prod_sampler/preregistration_v2.md
+v2.0.0/prod_sampler/registration/preregistered.sha256
+v2.0.0/prod_sampler/registration/preregistered_v2.sha256
+v2.0.0/remaining_compute_20261226/code/core_sampler.py
+v2.0.0/remaining_compute_20261226/code/extract_existing.py
+v2.0.0/remaining_compute_20261226/code/local_mac_verify.py
+v2.0.0/remaining_compute_20261226/code/merge_results.py
+v2.0.0/remaining_compute_20261226/code/run_mr11.py
+v2.0.0/remaining_compute_20261226/code/run_mr12_15.py
+v2.0.0/remaining_compute_20261226/code/run_mr13.py
+v2.0.0/remaining_compute_20261226/code/run_mr21.py
+v2.0.0/remaining_compute_20261226/code/run_mr22.py
+v2.0.0/remaining_compute_20261226/code/run_mr23.py
+v2.0.0/remaining_compute_20261226/deploy/build_payload_sha256.sh
+v2.0.0/remaining_compute_20261226/deploy/common.sh
+v2.0.0/remaining_compute_20261226/deploy/data/DATA_SHA256SUMS.txt
+v2.0.0/remaining_compute_20261226/deploy/data/m13_conditions_30.json
+v2.0.0/remaining_compute_20261226/deploy/data/r23_target_cells.json
+v2.0.0/remaining_compute_20261226/deploy/data/realdata_k1_samples/NCC_north_margin__onedz__05FW007.csv
+v2.0.0/remaining_compute_20261226/deploy/data/realdata_k1_samples/NCC_north_margin__onedz__05FW008.csv
+v2.0.0/remaining_compute_20261226/deploy/data/realdata_k1_samples/NCC_north_margin__onedz__100821-1.csv
+v2.0.0/remaining_compute_20261226/deploy/data/realdata_k1_samples/NCC_north_margin__onedz__100821-3.csv
+v2.0.0/remaining_compute_20261226/deploy/data/realdata_k1_samples/Songliao__onedz__SL0929.csv
+v2.0.0/remaining_compute_20261226/deploy/data/realdata_k1_samples/Songliao__onedz__SL0930.csv
+v2.0.0/remaining_compute_20261226/deploy/data/realdata_k1_samples/Songliao__onedz__SL0931.csv
+v2.0.0/remaining_compute_20261226/deploy/data/realdata_k1_samples/Songliao__onedz__SL0932.csv
+v2.0.0/remaining_compute_20261226/deploy/data/realdata_k1_samples/Songliao__puetz__R31354-S12518.csv
+v2.0.0/remaining_compute_20261226/deploy/data/realdata_k1_samples/Songliao__puetz__R31354-S12519.csv
+v2.0.0/remaining_compute_20261226/deploy/data/realdata_k1_samples/Songliao__puetz__R31370-S12650.csv
+v2.0.0/remaining_compute_20261226/deploy/data/realdata_k1_samples/Songliao__puetz__R31370-S12651.csv
+v2.0.0/remaining_compute_20261226/deploy/data/realdata_k1_samples/Songliao__puetz__R31370-S12652.csv
+v2.0.0/remaining_compute_20261226/deploy/data/realdata_k1_samples/Songliao__puetz__R31370-S12653.csv
+v2.0.0/remaining_compute_20261226/deploy/data/realdata_k1_samples/Songliao__puetz__R31370-S12654.csv
+v2.0.0/remaining_compute_20261226/deploy/data/ref_central_1500.csv
+v2.0.0/remaining_compute_20261226/deploy/data/ref_table1_15.csv
+v2.0.0/remaining_compute_20261226/deploy/slurm_worker.sh
+v2.0.0/remaining_compute_20261226/deploy/smoke_test.sh
+v2.0.0/remaining_compute_20261226/deploy/submit_chain.sh
+v2.0.0/remaining_compute_20261226/extract/r12_existing_baseline_and_anova_15samples.csv
+v2.0.0/remaining_compute_20261226/extract/r14_r16_implementation_seeding.csv
+v2.0.0/remaining_compute_20261226/extract/r14_r16_implementation_seeding.json
+v2.0.0/remaining_compute_20261226/extract/r15_focus_modal_breakdown.json
+v2.0.0/remaining_compute_20261226/extract/r15_shape_mechanism_15samples.csv
+v2.0.0/remaining_compute_20261226/extract/r23_grid_convergence_15x121.csv
+v2.0.0/remaining_compute_20261226/extract/r23_sample_convergence_15.csv
+v2.0.0/remaining_compute_20261226/extract/r23_target_cells_copy.json
+v2.0.0/remaining_compute_20261226/extract/r23_unmet_142_and_s12652_9cells.csv
+v2.0.0/remaining_compute_20261226/payload.sha256
+v2.0.0/remaining_compute_20261226/results/summary/SUITE_SUMMARY.json
+v2.0.0/remaining_compute_20261226/results/summary/mr11_dirichlet_summary_15.csv
+v2.0.0/remaining_compute_20261226/results/summary/mr12_scaling_curves.csv
+v2.0.0/remaining_compute_20261226/results/summary/mr12_scaling_slopes.csv
+v2.0.0/remaining_compute_20261226/results/summary/mr13_pairwise_by_seed.csv
+v2.0.0/remaining_compute_20261226/results/summary/mr13_soft_validation_summary.csv
+v2.0.0/remaining_compute_20261226/results/summary/mr14_cpu_timing_benchmark.csv
+v2.0.0/remaining_compute_20261226/results/summary/mr15_ablation_summary.csv
+v2.0.0/remaining_compute_20261226/results/summary/mr21_ppc_and_alt_models_15.csv
+v2.0.0/remaining_compute_20261226/results/summary/mr21_ppc_curves_all.csv
+v2.0.0/remaining_compute_20261226/results/summary/mr22_indep_shift_summary_15.csv
+v2.0.0/remaining_compute_20261226/results/summary/mr22_response_surface_15x25.csv
+v2.0.0/remaining_compute_20261226/results/summary/mr23_longrun_ladder_summary.csv
+v2.0.0/reproduce.py
+v2.0.0/requirements.txt
+v2.0.0/sim_validation/bridge_audit_20261226/DEVIATION_20261225.md
+v2.0.0/sim_validation/bridge_audit_20261226/DEVIATION_20261226_bridge_gate.md
+v2.0.0/sim_validation/bridge_audit_20261226/audit_bridge_gate.py
+v2.0.0/sim_validation/bridge_audit_20261226/audit_status.json
+v2.0.0/sim_validation/bridge_audit_20261226/bridge_audit.csv
+v2.0.0/sim_validation/bridge_audit_20261226/formal_deploy/SP_required.sha256
+v2.0.0/sim_validation/bridge_audit_20261226/formal_deploy/assemble.py
+v2.0.0/sim_validation/bridge_audit_20261226/formal_deploy/deploy_formal.sh
+v2.0.0/sim_validation/bridge_audit_20261226/formal_deploy/formal_cluster.py
+v2.0.0/sim_validation/bridge_audit_20261226/formal_deploy/formal_gate.py
+v2.0.0/sim_validation/bridge_audit_20261226/formal_deploy/job.sh
+v2.0.0/sim_validation/bridge_audit_20261226/formal_deploy/submit_chain.py
+v2.0.0/sim_validation/bridge_audit_20261226/formal_deploy/submit_formal_chain.sh
+v2.0.0/sim_validation/bridge_audit_20261226/fullcompare.json
+v2.0.0/sim_validation/bridge_audit_20261226/grid_pairs_audit.csv
+v2.0.0/sim_validation/bridge_audit_20261226/test_local.py
+v2.0.0/sim_validation/bridge_review_20261226/code_speedup/compare_pretest.py
+v2.0.0/sim_validation/cluster_20261225/code/cluster.py
+v2.0.0/sim_validation/cluster_20261225/code/core.py
+v2.0.0/sim_validation/cluster_20261225/code/stage.py
+v2.0.0/sim_validation/cluster_20261225/offline/requirements.txt
+v2.0.0/sim_validation/cluster_20261225/slurm/common.sh
+v2.0.0/sim_validation/cluster_20261225/smoke_cluster/criteria.md
+v2.0.0/sim_validation/cluster_20261225/smoke_cluster/criteria_sha256.txt
+v2.0.0/sim_validation/cluster_20261225/smoke_cluster/reference/SHA256SUMS.txt
+v2.0.0/sim_validation/cluster_20261225/smoke_cluster/reference/cases.json
+v2.0.0/sim_validation/cluster_20261225/smoke_cluster/reference/data/s01_r003/b000.npz
+v2.0.0/sim_validation/cluster_20261225/smoke_cluster/reference/data/s02_r003/b000.npz
+v2.0.0/sim_validation/cluster_20261225/smoke_cluster/reference/data/s04_r000/complete.z
+v2.0.0/sim_validation/cluster_20261225/smoke_cluster/reference/data/s05_r003/b000.npz
+v2.0.0/sim_validation/cluster_20261225/smoke_cluster/reference/data/s08_r003/b000.npz
+v2.0.0/sim_validation/cluster_20261225/smoke_cluster/reference/data/s09_r003/b000.npz
+v2.0.0/sim_validation/cluster_20261225/smoke_cluster/reference/data/s12_r003/b-01.npz
+v2.0.0/sim_validation/cluster_20261225/smoke_cluster/reference/data/s12_r003/b000.npz
+v2.0.0/sim_validation/cluster_20261225/smoke_cluster/reference/manifest.json
+v2.0.0/sim_validation/cluster_20261225/smoke_cluster/replay.py
+v2.0.0/sim_validation/code/budget.py
+v2.0.0/sim_validation/code/check_evidence.py
+v2.0.0/sim_validation/code/check_prior.py
+v2.0.0/sim_validation/code/engine.py
+v2.0.0/sim_validation/code/observed.py
+v2.0.0/sim_validation/code/replay.py
+v2.0.0/sim_validation/code/run.py
+v2.0.0/sim_validation/code/smoke_audit.py
+v2.0.0/sim_validation/code/summarize.py
+v2.0.0/sim_validation/code/verify.py
+v2.0.0/sim_validation/formal_results_20261226/summary/claims.csv
+v2.0.0/sim_validation/formal_results_20261226/summary/coverage.csv
+v2.0.0/sim_validation/formal_results_20261226/summary/datasets.csv
+v2.0.0/sim_validation/formal_results_20261226/summary/estimation.csv
+v2.0.0/sim_validation/formal_results_20261226/summary/hard_risk.csv
+v2.0.0/sim_validation/formal_results_20261226/summary/intervals.csv
+v2.0.0/sim_validation/formal_results_20261226/summary/paired_methods.csv
+v2.0.0/sim_validation/formal_results_20261226/summary/sensitivity.csv
+v2.0.0/sim_validation/formal_results_20261226/summary/status.json
+v2.0.0/sim_validation/inputs_before.sha256
+v2.0.0/sim_validation/prior_check.json
+v2.0.0/sim_validation/protocol_sha256_before_smoke.txt
+v2.0.0/sim_validation/protocol_sim_validation.md
+v2.0.0/sim_validation/rebuild_formal.py
+v2.0.0/sim_validation/speedup_20261225/candidate/payload.sha256
+v2.0.0/sim_validation/speedup_20261225/candidate/source.sha256
+v2.0.0/sim_validation/speedup_20261225/candidate/source/prod_sampler/code/kernel.py
+v2.0.0/sim_validation/speedup_20261225/candidate/source/prod_sampler/code/kernel_v2.py
+v2.0.0/sim_validation/speedup_20261225/candidate/source/sim_validation/code/engine.py
+v2.0.0/sim_validation/speedup_20261225/candidate/source/sim_validation/inputs_before.sha256
+v2.0.0/sim_validation/speedup_20261225/tools/verify_pair.py
+v2.0.0/sim_validation/weighted_grid_recheck/flips.csv
+v2.0.0/sim_validation/weighted_grid_recheck/focus.csv
+v2.0.0/sim_validation/weighted_grid_recheck/grid45.csv
+v2.0.0/sim_validation/weighted_grid_recheck/grid_all.csv
+v2.0.0/sim_validation/weighted_grid_recheck/recheck.py
+v2.0.0/sim_validation/weighted_grid_recheck/reference45.csv
+v2.0.0/sim_validation/weighted_grid_recheck/review_reference.csv
+v2.0.0/sim_validation/weighted_grid_recheck/summary.csv
+v2.0.0/sim_validation/weighted_grid_recheck/summary.json
+v2.0.0/stage1_freeze_20261226/SHA256SUMS_stage1.txt
+v2.0.0/stage1_freeze_20261226/code/build_numbers_ledger_v1.py
+v2.0.0/stage1_freeze_20261226/code/check_details.py
+v2.0.0/stage1_freeze_20261226/code/prepare_freeze.py
+v2.0.0/stage1_freeze_20261226/inputs/bootstrap_ratios.csv
+v2.0.0/stage1_freeze_20261226/inputs/bootstrap_summary.csv
+v2.0.0/stage1_freeze_20261226/inputs/central_shapes.csv
+v2.0.0/stage1_freeze_20261226/inputs/fig6_mae.csv
+v2.0.0/stage1_freeze_20261226/inputs/fig6_recompute.csv
+v2.0.0/stage1_freeze_20261226/inputs/grade_check.csv
+v2.0.0/stage1_freeze_20261226/inputs/laplace_check.csv
+v2.0.0/stage1_freeze_20261226/inputs/legacy_axis.csv
+v2.0.0/stage1_freeze_20261226/inputs/model_gates.csv
+v2.0.0/stage1_freeze_20261226/inputs/rules.json
+v2.0.0/stage1_freeze_20261226/inputs/sample_check.csv
+v2.0.0/stage1_freeze_20261226/inputs/sim_gates.csv
+v2.0.0/stage1_freeze_20261226/inputs/soft_quantiles.csv
+v2.0.0/stage1_freeze_20261226/inputs/variance.csv
+v2.0.0/stage1_freeze_20261226/numbers_ledger_v1.json.gz
+v2.0.0/stage2_figures_tables_20261226/code/audit_outputs.py
+v2.0.0/stage2_figures_tables_20261226/code/build_captions.py
+v2.0.0/stage2_figures_tables_20261226/code/build_tables.py
+v2.0.0/stage2_figures_tables_20261226/code/check_sources.py
+v2.0.0/stage2_figures_tables_20261226/code/core.py
+v2.0.0/stage2_figures_tables_20261226/code/graphics.py
+v2.0.0/stage2_figures_tables_20261226/code/plot_main_figs.py
+v2.0.0/stage2_figures_tables_20261226/code/plot_supp_figs.py
+v2.0.0/stage2_figures_tables_20261226/code/verify_stage2_numbers.py
+v2.0.0/stage2_figures_tables_20261226/figure_inputs/Fig7_nmf_vs_bayes_unified.csv
+v2.0.0/stage2_figures_tables_20261226/tables_main/Table1_posterior_weights_stability.csv
+v2.0.0/stage2_figures_tables_20261226/tables_main/Table2_cpu_isir_implementation.csv
+v2.0.0/stage2_figures_tables_20261226/tables_main/Table3_sim_coverage_false_hard.csv
+v2.0.0/stage2_figures_tables_20261226/tables_supp/TableS1_bootstrap_stability_version_check.csv
+v2.0.0/stage2_figures_tables_20261226/tables_supp/TableS2_weight_prior_perturbation.csv
+v2.0.0/stage2_figures_tables_20261226/tables_supp/TableS3_soft_axis_samplers_local_modes_legacy_gpu.csv
+v2.0.0/stage2_figures_tables_20261226/tables_supp/TableS4_ppc_alt_sources_gates.csv
+v2.0.0/stage2_figures_tables_20261226/tables_supp/TableS5_shift_and_coupled_grid_grades.csv
+v2.0.0/stage2_figures_tables_20261226/tables_supp/TableS6_nonpassing_longchain_quadrature.csv
+v2.0.0/stage2_figures_tables_20261226/tables_supp/TableS7_full_sim_coverage_width_paired_diff.csv
+v2.0.0/stage2_figures_tables_20261226/tables_supp/TableS8_multitolerance_selection_pilot_bridge.csv
+v2.0.0/table1_compare_20261225/sensitivity.csv
+v2.0.0/table1_compare_20261225/table1_reproduction_45.csv
+```
 
-### `deps/wheels/` (optional)
-`emcee-3.1.6-*.whl`, `scipy-1.14.1-*.whl` — third-party (BSD), for air-gapped install only.
+## Files retained from v1.0.2
 
----
+These 60 paths keep their contents in a combined checkout.
 
-## EXCLUDE (belong to the second paper / internal working files)
-
-- All `probe_*.py`, `probe2_*.py`, `probe3_*.py`
-- `applicability_*`, `sigma_err_*`, `interaction_*`, `bigjob_*`, `phase3d_*`,
-  `diag_*`, `conv_probe*`, `compute_factors.py`, `compute_sandwich.py`,
-  `analytic_worst_mode.py`, `judge_rho_exponent.py`, `fig_sigma_err*.py`,
-  `merge_*` (except none needed), `realdata_scan*.py`, `validate_sigma_err.py`,
-  `multi_init_smoke*`, `_inspect.py`
-- Their outputs: `realdata.csv/json`, `applicability_*.csv/json`,
-  `interaction.csv/json`, `bigjob.json`, `probe_excess_growth_out.json`
-- All `*.slurm`, `done_ids`, `missing_ids`, `paper2_jobids.txt`
-- Internal working docs: `PAPER3_bayes_materials.md` (drafting notes),
-  `00_RESUME_Bayesian.md`, `zenodo_paper3/` staging itself
+```text
+.gitignore
+LICENSE
+analysis/m3_eigen_probe.py
+analysis/m3_nscaling_probe.py
+analysis/m3_within_vs_between.py
+code/bayes_gpu.py
+code/bayesian_realdata.py
+code/geo_primitives.py
+code/run_scan_gpu.py
+code/validate_gpu.py
+data/grains_bayes_gpu.parquet
+data/realdata_k1_samples/NCC_north_margin__onedz__05FW007.csv
+data/realdata_k1_samples/NCC_north_margin__onedz__05FW008.csv
+data/realdata_k1_samples/NCC_north_margin__onedz__100821-1.csv
+data/realdata_k1_samples/NCC_north_margin__onedz__100821-3.csv
+data/realdata_k1_samples/Songliao__onedz__SL0929.csv
+data/realdata_k1_samples/Songliao__onedz__SL0930.csv
+data/realdata_k1_samples/Songliao__onedz__SL0931.csv
+data/realdata_k1_samples/Songliao__onedz__SL0932.csv
+data/realdata_k1_samples/Songliao__puetz__R31354-S12518.csv
+data/realdata_k1_samples/Songliao__puetz__R31354-S12519.csv
+data/realdata_k1_samples/Songliao__puetz__R31370-S12650.csv
+data/realdata_k1_samples/Songliao__puetz__R31370-S12651.csv
+data/realdata_k1_samples/Songliao__puetz__R31370-S12652.csv
+data/realdata_k1_samples/Songliao__puetz__R31370-S12653.csv
+data/realdata_k1_samples/Songliao__puetz__R31370-S12654.csv
+data/results/FigY_nmf_comparison_data.csv
+data/results/m3_bootstrap_convergence_table.csv
+data/results/m3_eigen_results.csv
+data/results/m3_nscaling_curves.csv
+data/results/m3_nscaling_results.csv
+data/results/m3_within_vs_between_results.csv
+data/results/m3_within_vs_between_soft.csv
+deps/wheels/emcee-3.1.6-py2.py3-none-any.whl
+deps/wheels/scipy-1.14.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+figures/Fig1_sample_locations.pdf
+figures/Fig1_sample_locations.png
+figures/Fig1_sample_locations.svg
+figures/Fig1_sample_locations_v1.py
+figures/FigY_nmf_comparison.py
+figures/fig_bayes_uncertainty.py
+figures/m3_acceptance_diagnostics.pdf
+figures/m3_acceptance_diagnostics.png
+figures/m3_acceptance_diagnostics_figure.py
+figures/m3_mu_sigma_posterior_figure.py
+figures/m3_variance_sources_figure.py
+figures_rendered/Fig1_sample_locations.pdf
+figures_rendered/Fig1_sample_locations.png
+figures_rendered/Fig1_sample_locations.svg
+figures_rendered/FigY_nmf_comparison.pdf
+figures_rendered/FigY_nmf_comparison.png
+figures_rendered/fig_bayes_uncertainty.pdf
+figures_rendered/fig_bayes_uncertainty.png
+figures_rendered/m3_acceptance_diagnostics.pdf
+figures_rendered/m3_acceptance_diagnostics.png
+figures_rendered/m3_mu_sigma_posterior.pdf
+figures_rendered/m3_mu_sigma_posterior.png
+figures_rendered/m3_variance_sources.pdf
+figures_rendered/m3_variance_sources.png
+requirements.txt
+```

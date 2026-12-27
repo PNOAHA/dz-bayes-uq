@@ -1,30 +1,27 @@
 cff-version: 1.2.0
-message: "If you use this code or data, please cite both the paper (preferred citation below) and this archive."
-title: "dz-bayes-uq: GPU-accelerated Bayesian uncertainty quantification for detrital-zircon provenance unmixing (code and data)"
+message: "Please cite the manuscript and this software as version 2.0.0. The Zenodo DOI identifies the collection across versions."
+title: "Grading the stability of detrital-zircon mixing weights in Bayesian provenance analysis: Jurassic–Cretaceous samples from Northeast Asia"
 type: software
-version: 1.0.2
-date-released: 2026-09-09
+version: 2.0.0
+date-released: 2026-12-27
 authors:
   - family-names: Pan
     given-names: Lujia
     affiliation: "School of Mathematical Sciences, Hebei Normal University"
 license: MIT
 repository-code: "https://github.com/PNOAHA/dz-bayes-uq"
+doi: "10.5281/zenodo.21242245"
 keywords:
   - detrital zircon
-  - provenance unmixing
-  - Bayesian inference
+  - Bayesian provenance analysis
+  - mixing weights
   - uncertainty quantification
-  - GPU computing
-  - MCMC
+  - Monte Carlo simulation
 preferred-citation:
-  type: article
-  title: "Grading the credibility of detrital-zircon mixing weights: GPU-accelerated Bayesian uncertainty quantification of Jurassic–Cretaceous samples from NE Asia"
+  type: unpublished
+  title: "Grading the stability of detrital-zircon mixing weights in Bayesian provenance analysis: Jurassic–Cretaceous samples from Northeast Asia"
   authors:
     - family-names: Pan
       given-names: Lujia
       affiliation: "School of Mathematical Sciences, Hebei Normal University"
-  journal: "Computers & Geosciences"
-  publisher:
-    name: "Elsevier"
   year: 2026

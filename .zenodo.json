@@ -1,0 +1,34 @@
+{
+  "title": "Grading the stability of detrital-zircon mixing weights in Bayesian provenance analysis: Jurassic–Cretaceous samples from Northeast Asia",
+  "upload_type": "software",
+  "version": "2.0.0",
+  "publication_date": "2026-12-27",
+  "creators": [
+    {
+      "name": "Pan, Lujia",
+      "affiliation": "School of Mathematical Sciences, Hebei Normal University"
+    }
+  ],
+  "description": "<p>Reproducibility materials for Bayesian mixing weights in 15 detrital-zircon samples from Northeast Asia. The release includes CPU sampler sources, observed and simulated data summaries, and scripts for seven figures, a graphical abstract and five supplementary figures.</p><p>The code is licensed under MIT. The author’s data and rendered figures are available under CC BY 4.0. See LICENSE_DATA.md for original source credits and map data terms.</p>",
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "detrital zircon",
+    "provenance",
+    "Bayesian inference",
+    "stability",
+    "simulation"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.21242245",
+      "relation": "isVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/PNOAHA/dz-bayes-uq",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

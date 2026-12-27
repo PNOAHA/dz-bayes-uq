@@ -1,0 +1,38 @@
+section,Item,Specification,sampler,n_runs,mean_wall_full_s,median_wall_full_s,min_wall_full_s,max_wall_full_s,mean_wall_5k_or_first_s,median_wall_5k_or_first_s,short_steps,long_steps
+implementation,Platform,arm64 · i-SIR+RW · float64 · 12 single-thread workers,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+implementation,Software,"Python 3.12.16, NumPy 2.5.5, SciPy 1.18.1, Arrow 27.0.0",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+implementation,Target,"Gaussian centres, moment-matched lognormal widths, symmetric unit Dirichlet weights",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+implementation,Proposal,"Frozen Student t mixture (7 df), 12 fresh proposals, 5% defensive component, RW step every 8 iterations",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+implementation,Checkpoint,"11 cells per block, 16,500 blocks, tiles up to 1,536 points",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+implementation,Chains,"8 independent chains, 256 warm-up steps per chain, thinning factor 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+implementation,First / redo,"4,352 / 33,024 steps per chain, 32,768 / 262,144 retained states per fit",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+implementation,Resampling,"int(sha1(f'{full_name}:{b}'.encode('utf-8')).hexdigest()[:8], 16) -> np.random.default_rng(k).choice(ages, size=len(ages), replace=True)",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+implementation,Training,"int.from_bytes(sha256(json.dumps(['PE1', base, full_name, b, i, j, attempt_idx, 'train'], separators=(',',':')).encode('utf-8')).digest()[:16], 'big')",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+implementation,Chain stream,"int.from_bytes(sha256(json.dumps(['PE1', base, full_name, b, i, j, attempt_idx, 'chain', r], separators=(',',':')).encode('utf-8')).digest()[:16], 'big') for r in 0..7",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+implementation,Key encoding,"Base 20260609, first 128 SHA-256 bits in big-endian order for training and chains",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+implementation,Archived,"base_seed, training_seed, chain_seeds, first_chain_seeds",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+implementation,Replay,"153 cells in changed order, maximum absolute difference 0",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+production,Wall time,"18,638.76 s total, 18,624.08 s sampling and commit, 14.69 s merge and verification",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+production,CPU time,60.79 core h,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+production,Peak RSS,"697 MiB for one worker, 7.528 GiB summed over worker maxima at potentially different times",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+benchmark,NA,NA,emcee,120,57.3876,58.0364,44.7649,68.5085,19.0706,19.2947,5000,15000
+benchmark,NA,NA,isir_rw,120,2.5801,2.601,1.4356,3.6778,2.0735,2.0325,4352,33024
+benchmark,NA,NA,pytorch_stretch_cpu,120,19.3724,18.657,15.9951,24.6389,6.4847,6.2399,5000,15000
+gate,range,<= 0.02,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+gate,sd,<= 0.01,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+gate,start,<= 0.01,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+gate,rhat,< 1.01,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+gate,bulk,>= 400,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+gate,tail,>= 400,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+gate,ess,>= 3200,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+gate,share,<= 0.01,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+gate,chainess,>= 400,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+gate,chainshare,<= 0.02,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+gate,weights,<= 0.01,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+gate,mass,<= 0.02,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+gate,finite,All diagnostic values finite,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+gate,conditional,Reject if 5e-7<=side<.02 and eff<100,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+outcome,Production positions,"181,500 total, 2,603 redone, 2,461 recovered",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+outcome,Final outcome,"181,358 passed (99.922%), 142 unmet",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+outcome,Passed-only check,"Maximum absolute mean shift 0.000230, 0 grade changes",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+outcome,Additional calculations,"458 unmet in 50,436 i-SIR fits. Integrity checks cover 50,676 rows including external samplers.",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA

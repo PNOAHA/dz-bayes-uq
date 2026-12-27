@@ -1,0 +1,4 @@
+sampler,n_runs,mean_wall_full_s,median_wall_full_s,min_wall_full_s,max_wall_full_s,mean_wall_5k_or_first_s,median_wall_5k_or_first_s
+emcee,120,57.3876,58.0364,44.7649,68.5085,19.0706,19.2947
+isir_rw,120,2.5801,2.601,1.4356,3.6778,2.0735,2.0325
+pytorch_stretch_cpu,120,19.3724,18.657,15.9951,24.6389,6.4847,6.2399

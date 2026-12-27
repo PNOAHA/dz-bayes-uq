@@ -1,0 +1,3 @@
+sample,n_full,slope_fixed_em,slope_fixed_em_ci95,slope_fixed_bayes,slope_fixed_bayes_ci95,slope_free_bayes,slope_free_bayes_ci95,full_n_free_over_fixed_bayes,full_n_free_over_fixed_em
+R31370-S12652,91,-0.53608,"[-0.5970, -0.4759]",-0.43993,"[-0.5032, -0.3771]",-0.11693,"[-0.2819, 0.0197]",6.8166,6.463
+05FW007,57,-0.42644,"[-0.4998, -0.3483]",-0.30064,"[-0.3812, -0.2219]",0.41736,"[0.3363, 0.4987]",3.5172,3.3412

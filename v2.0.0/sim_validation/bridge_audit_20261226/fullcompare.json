@@ -1,0 +1,28 @@
+{
+  "compared": 24240,
+  "expected": 24240,
+  "missing": [],
+  "differences": [],
+  "bitwise": true,
+  "signatures": {
+    "original": [
+      "cb1b2215754457beba89d93709ab800e5126a019df415fc6b1be40824ba2a5fb"
+    ],
+    "speedup": [
+      "5df220fb30d8e62bede1ee38f38ed85c75b8800287a6309ca3c5045cffd451b5"
+    ]
+  },
+  "excluded_timing": [
+    "bank_s",
+    "mix_s",
+    "audit_s",
+    "elapsed",
+    "pid",
+    "end",
+    "prep_s",
+    "attempt_s",
+    "first_s",
+    "extra_s",
+    "extract_s"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "production_table1_seeding": {
+    "domain_tag": "PE1",
+    "base_seed_main": 20260609,
+    "base_seed_alt_validation": 20261225,
+    "bootstrap_formula": "int(sha1(f'{full_name}:{b}'.encode('utf-8')).hexdigest()[:8], 16) -> np.random.default_rng(k).choice(ages, size=len(ages), replace=True)",
+    "proposal_training_formula": "int.from_bytes(sha256(json.dumps(['PE1', base, full_name, b, i, j, attempt_idx, 'train'], separators=(',',':')).encode('utf-8')).digest()[:16], 'big')",
+    "chain_stream_formula": "int.from_bytes(sha256(json.dumps(['PE1', base, full_name, b, i, j, attempt_idx, 'chain', r], separators=(',',':')).encode('utf-8')).digest()[:16], 'big') for r in 0..7",
+    "archived_columns": [
+      "base_seed",
+      "training_seed",
+      "chain_seeds",
+      "first_chain_seeds"
+    ],
+    "verified_order_invariance_replay_cells": 153,
+    "verified_replay_max_abs_diff": 0.0
+  },
+  "option4_remaining_suite_seeding": {
+    "domain_tag": "PE_REM4",
+    "collision_isolation": "Disjoint top-level namespace tag 'PE_REM4' + explicit module_id ('M_R11', 'M_R12_15', 'M_R13', 'M_R21', 'M_R22', 'M_R23') + explicit hyperparameter tuple guarantees zero collisions with 'PE1' or across any two Option 4 modules.",
+    "unresampled_original_convention": "data_kind='original' (b=-1 returns exact raw grain-age array in file order without calling resample(); b>=0 uses identical SHA-1('full_name:b')[:8] bootstrap indices for exact pairing with merged.parquet).",
+    "subsample_m_scaling_convention": "For b in 0..199, draw length-n bootstrap permutation/resample deterministically via SHA-1('full_name:b')[:8] and take prefix [:m] so m-ladders are nested and 100% paired across Fixed-EM, Fixed-Bayes, and Free-Bayes."
+  },
+  "r14_runtime_numbers": {
+    "gpu_wall_s": 4475,
+    "gpu_sample_subtotal_s": 4472,
+    "gpu_fits_per_s": 40.5587,
+    "gpu_wsamp_f32_bytes": 2304000000,
+    "gpu_wf_f64_bytes": 4608000000,
+    "cpu_wall_s": 18638.7626,
+    "cpu_worker_wall_s": 18624.0775,
+    "cpu_merge_wall_s": 14.6852,
+    "cpu_fits_per_s": 9.7378,
+    "cpu_total_core_h": 60.7913,
+    "cpu_first_core_h": 53.4995,
+    "cpu_redo_core_h": 7.0869,
+    "cpu_bank_core_h": 0.2048,
+    "cpu_mean_first_s": 1.0611,
+    "cpu_mean_redo_s": 9.8014,
+    "cpu_max_worker_rss_MiB": 697.0,
+    "cpu_sum_12_workers_rss_GiB": 7.528
+  }
+}
